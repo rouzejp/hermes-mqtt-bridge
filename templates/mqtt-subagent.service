@@ -1,0 +1,15 @@
+[Unit]
+Description=MQTT Subagent — Hermes Inter-Agent Bridge (<agent_name>)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+ExecStart=/root/.hermes/scripts/mqtt-<agent_name>-agent.py
+Restart=always
+RestartSec=5
+User=root
+Group=root
+
+[Install]
+WantedBy=multi-user.target
